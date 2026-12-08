@@ -1,0 +1,14 @@
+{
+  "name": "Dogsultorías EGW | Gestión de consultoría",
+  "short_name": "EGW Consultoría",
+  "description": "Gestión offline de citas, clientes y trabajos de consultoría de campo.",
+  "lang": "es-PY",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f5",
+  "theme_color": "#153d36",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

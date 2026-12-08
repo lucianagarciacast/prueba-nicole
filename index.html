@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d36">
+  <meta name="description" content="Gestión offline de citas, clientes y trabajos de consultoría de campo.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>EGW | Gestión de consultoría</title>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+  <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">EGW</div>
+        <div><strong>Dogsultorías</strong><span>Gestión de campo</span></div>
+      </div>
+      <div class="workspace-label">ESPACIO DE TRABAJO</div>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Inicio</button>
+        <button class="nav-link" data-view="appointments"><span class="nav-icon">▦</span>Citas <span class="nav-count" id="nav-appointments">0</span></button>
+        <button class="nav-link" data-view="clients"><span class="nav-icon">♙</span>Clientes</button>
+        <button class="nav-link" data-view="jobs"><span class="nav-icon">▤</span>Trabajos</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-status"><span class="status-dot"></span><span id="connection-label">Guardado en este dispositivo</span></div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span>Datos y respaldo</button>
+        <div class="profile-mini"><div class="avatar">EG</div><div><strong>Dr. Ernesto García</strong><span>Consultor</span></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menu-toggle" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumbs"><span>Dogsultorías EGW</span><b>/</b><strong id="page-title">Inicio</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="button button-primary button-small" id="top-new-appointment">＋ Nueva cita</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row"><div><p class="eyebrow">PANEL DE CONTROL</p><h1>Buen día, Dr. Ernesto</h1><p class="muted">Organizá tus citas, clientes y trabajos desde un solo lugar.</p></div><div class="date-card"><span>HOY</span><strong id="hero-date"></strong></div></div>
+        <div class="notice-bar"><span class="notice-icon">✓</span><div><strong>Modo sin conexión disponible</strong><p>Los cambios se guardan en este dispositivo. Exportá una copia desde “Datos y respaldo”.</p></div><span class="local-pill">LOCAL</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Citas de hoy</span><span class="stat-icon green">▦</span></div><strong id="stat-today">0</strong><small id="stat-today-note">Sin citas para hoy</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Próximas citas</span><span class="stat-icon amber">◷</span></div><strong id="stat-upcoming">0</strong><small>Agendadas y pendientes</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Clientes</span><span class="stat-icon blue">♙</span></div><strong id="stat-clients">0</strong><small>En tu registro</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Trabajos en curso</span><span class="stat-icon violet">▤</span></div><strong id="stat-jobs">0</strong><small>Con seguimiento pendiente</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel schedule-panel"><div class="panel-heading"><div><h2>Agenda próxima</h2><p>Próximas citas registradas</p></div><button class="text-button" data-go="appointments">Ver agenda →</button></div><div id="dashboard-appointments" class="list-stack"></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h2>Accesos rápidos</h2><p>Registrá una actividad nueva</p></div></div><div class="quick-actions"><button class="quick-action" id="quick-appointment"><span class="quick-icon green">＋</span><span><strong>Agendar una cita</strong><small>Elegí cliente, fecha y horario</small></span><b>›</b></button><button class="quick-action" id="quick-client"><span class="quick-icon blue">♙</span><span><strong>Agregar cliente</strong><small>Guardá sus datos de contacto</small></span><b>›</b></button><button class="quick-action" id="quick-job"><span class="quick-icon amber">▤</span><span><strong>Registrar trabajo</strong><small>Anotá insumos y actividades</small></span><b>›</b></button></div></article>
+        </div>
+        <div class="bottom-grid"><article class="panel"><div class="panel-heading"><div><h2>Trabajos recientes</h2><p>Últimos registros</p></div><button class="text-button" data-go="jobs">Ver trabajos →</button></div><div id="dashboard-jobs" class="list-stack"></div></article><article class="panel tip-panel"><span class="tip-spark">✦</span><div><h2>Recordatorio de respaldo</h2><p>Como los datos se guardan en este dispositivo, descargá una copia de seguridad periódicamente.</p><button class="button button-outline button-small" data-go="settings">Abrir respaldo</button></div></article></div>
+      </section>
+
+      <section class="view" id="view-appointments">
+        <div class="section-heading"><div><p class="eyebrow">PLANIFICACIÓN</p><h1>Citas</h1><p class="muted">Organizá las visitas y reuniones con tus clientes.</p></div><button class="button button-primary" id="new-appointment">＋ Agendar cita</button></div>
+        <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="appointment-search" type="search" placeholder="Buscar por cliente o motivo"></div><select id="appointment-filter"><option value="all">Todas las citas</option><option value="upcoming">Pendientes</option><option value="completed">Realizadas</option><option value="cancelled">Canceladas</option></select></div>
+        <div class="panel table-panel"><div id="appointments-list"></div></div>
+      </section>
+
+      <section class="view" id="view-clients">
+        <div class="section-heading"><div><p class="eyebrow">DIRECTORIO</p><h1>Clientes</h1><p class="muted">Centralizá los datos de contacto y el historial.</p></div><button class="button button-primary" id="new-client">＋ Agregar cliente</button></div>
+        <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="client-search" type="search" placeholder="Buscar cliente, teléfono o ubicación"></div><span class="result-count" id="client-count"></span></div>
+        <div class="client-grid" id="clients-list"></div>
+      </section>
+
+      <section class="view" id="view-jobs">
+        <div class="section-heading"><div><p class="eyebrow">HISTORIAL DE SERVICIOS</p><h1>Trabajos</h1><p class="muted">Registrá las actividades realizadas y los insumos utilizados.</p></div><button class="button button-primary" id="new-job">＋ Registrar trabajo</button></div>
+        <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="job-search" type="search" placeholder="Buscar por cliente o trabajo"></div><select id="job-filter"><option value="all">Todos los trabajos</option><option value="in-progress">En curso</option><option value="completed">Completados</option></select></div>
+        <div class="job-grid" id="jobs-list"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-heading"><div><p class="eyebrow">CONFIGURACIÓN</p><h1>Datos y respaldo</h1><p class="muted">Administrá una copia de tus registros y el estado de la aplicación.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel settings-card"><span class="setting-icon green">⇩</span><h2>Exportar respaldo</h2><p>Descargá citas, clientes y trabajos en un archivo JSON. Guardalo en un lugar seguro.</p><button class="button button-primary" id="export-data">Descargar respaldo</button></article>
+          <article class="panel settings-card"><span class="setting-icon blue">⇧</span><h2>Restaurar respaldo</h2><p>Importá un archivo de respaldo generado por esta aplicación. Los datos actuales se reemplazarán.</p><label class="button button-outline file-button">Elegir archivo<input type="file" id="import-file" accept="application/json,.json"></label></article>
+          <article class="panel settings-card"><span class="setting-icon amber">♧</span><h2>Notificaciones</h2><p>Activá avisos mientras la aplicación esté abierta. Los avisos con la aplicación cerrada requieren configurar un servicio push.</p><button class="button button-outline" id="enable-notifications">Activar avisos</button><small id="notification-state" class="helper-text"></small></article>
+          <article class="panel settings-card"><span class="setting-icon violet">☁</span><h2>Sincronización en la nube</h2><p>La sincronización automática con Google todavía no está configurada. Actualmente, los datos se guardan localmente en este navegador.</p><span class="status-badge pending">Pendiente de configuración</span></article>
+        </div>
+        <article class="panel data-warning"><strong>Importante</strong><p>Los registros pertenecen al navegador y dispositivo donde se cargaron. Si borrás los datos del navegador o cambiás de dispositivo, usá primero la opción de exportación para conservarlos.</p></article>
+      </section>
+      <footer class="app-footer">EGW Gestión de consultoría <span>•</span> Aplicación progresiva offline</footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="appointment-dialog"><form method="dialog" id="appointment-form"><div class="modal-header"><div><p class="eyebrow">AGENDA</p><h2 id="appointment-modal-title">Nueva cita</h2></div><button class="icon-button close-modal" aria-label="Cerrar">×</button></div><input type="hidden" name="id"><div class="form-grid"><label class="full">Cliente <select name="clientId" required id="appointment-client"><option value="">Seleccioná un cliente</option></select></label><label>Motivo o servicio <input name="title" required maxlength="100" placeholder="Ej. Visita de evaluación"></label><label>Ubicación <input name="location" maxlength="160" placeholder="Dirección o zona"></label><label>Fecha <input name="date" type="date" required></label><label>Hora <input name="time" type="time" required></label><label>Duración <select name="duration"><option value="30">30 minutos</option><option value="60" selected>1 hora</option><option value="90">1 hora y 30 min</option><option value="120">2 horas</option><option value="180">3 horas</option></select></label><label>Estado <select name="status"><option value="pending">Pendiente</option><option value="completed">Realizada</option><option value="cancelled">Cancelada</option></select></label><label class="full">Notas <textarea name="notes" rows="3" maxlength="500" placeholder="Detalles importantes para la visita"></textarea></label></div><p class="form-error" id="appointment-error" role="alert"></p><div class="modal-actions"><button type="button" class="button button-outline close-modal">Cancelar</button><button type="submit" class="button button-primary">Guardar cita</button></div></form></dialog>
+
+  <dialog class="modal" id="client-dialog"><form method="dialog" id="client-form"><div class="modal-header"><div><p class="eyebrow">DIRECTORIO</p><h2 id="client-modal-title">Nuevo cliente</h2></div><button class="icon-button close-modal" aria-label="Cerrar">×</button></div><input type="hidden" name="id"><div class="form-grid"><label class="full">Nombre o razón social <input name="name" required maxlength="100" placeholder="Nombre del cliente"></label><label>Teléfono / WhatsApp <input name="phone" maxlength="40" placeholder="+595 ..."></label><label>Ubicación <input name="location" maxlength="160" placeholder="Ciudad, compañía o dirección"></label><label class="full">Notas del cliente <textarea name="notes" rows="3" maxlength="500" placeholder="Información relevante"></textarea></label></div><div class="modal-actions"><button type="button" class="button button-outline close-modal">Cancelar</button><button type="submit" class="button button-primary">Guardar cliente</button></div></form></dialog>
+
+  <dialog class="modal" id="job-dialog"><form method="dialog" id="job-form"><div class="modal-header"><div><p class="eyebrow">REGISTRO DE ACTIVIDAD</p><h2 id="job-modal-title">Nuevo trabajo</h2></div><button class="icon-button close-modal" aria-label="Cerrar">×</button></div><input type="hidden" name="id"><div class="form-grid"><label class="full">Cliente <select name="clientId" required id="job-client"><option value="">Seleccioná un cliente</option></select></label><label class="full">Trabajo realizado <input name="title" required maxlength="120" placeholder="Descripción breve"></label><label>Fecha <input name="date" type="date" required></label><label>Estado <select name="status"><option value="in-progress">En curso</option><option value="completed">Completado</option></select></label><label class="full">Insumos utilizados o necesarios <textarea name="supplies" rows="2" maxlength="500" placeholder="Listado de insumos"></textarea></label><label class="full">Detalles y observaciones <textarea name="notes" rows="3" maxlength="800" placeholder="Actividades, resultado o próximos pasos"></textarea></label></div><div class="modal-actions"><button type="button" class="button button-outline close-modal">Cancelar</button><button type="submit" class="button button-primary">Guardar trabajo</button></div></form></dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
